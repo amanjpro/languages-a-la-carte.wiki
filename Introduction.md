@@ -84,3 +84,9 @@ the symbols is shown below:
 
 The trees that define symbols are: _TypeDefs_, _TermDefs_ and the trees that
 define a new lexical scope. The trees that use symbols are _UseTrees_.
+
+
+### Types
+
+Types are used to represent the type information of trees. Every tree and
+symbol can have a type.
