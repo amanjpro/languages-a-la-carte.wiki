@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Introduction
 
 Sana is a language framework, to facilitate implementing new languages. Sana
