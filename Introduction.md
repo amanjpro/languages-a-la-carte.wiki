@@ -50,3 +50,16 @@ The following diagram shows the hierarchy of the basic tree types provided by
 this framework.
 
 [[dot/trees.png|float]]
+
+
+- **Tree:** is the parent of all AST trees
+- **NamedTree:** is the parent of all trees that have a name field, like
+  _variables_ and _identifiers_.
+- **DefTree:** is the parent of all trees that define new names. like
+  _classes_, _variables_ and _methods_.
+  - **TypeDef:** for trees that define new types, like: _classes_.
+  - **TermDef:** for trees that define new terms, like: _variables_,
+    _methods_ and _packages_.
+- **UseTree:** is the parent for all trees that use defined trees, like
+  _variable accesses_, _type accesses_ and _field selections_.
+- **Expr:** the parent of all other expressions and statements.
