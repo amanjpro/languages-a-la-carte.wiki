@@ -1,2 +1,2 @@
 main:
-	dot -Tsvg trees.dot -o trees.svg
+	dot -Tpng trees.dot -o trees.png

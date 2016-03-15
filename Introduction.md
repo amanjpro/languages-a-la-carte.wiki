@@ -49,4 +49,4 @@ section.
 The following diagram shows the hierarchy of the basic tree types provided by
 this framework.
 
-[[dot/trees.svg|float]]
+[[dot/trees.png|float]]
