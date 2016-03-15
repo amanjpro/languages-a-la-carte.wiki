@@ -1,3 +1,5 @@
+___TOC___
+
 ## Introduction
 
 Sana is a language framework, to facilitate implementing new languages. Sana
