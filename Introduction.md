@@ -35,7 +35,7 @@ This project is structured as follows:
 
 ## The general design
 
-### Abstract-syntax tree (AST)
+### Abstract-syntax trees (AST)
 
 Every language has its own set of abstract-syntax trees (AST). In Sana,
 abstract syntax-trees are mostly immutable. The ASTs are solely designed to
