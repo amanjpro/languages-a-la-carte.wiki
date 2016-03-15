@@ -1,0 +1,13 @@
+digraph Symbols {
+  symbol[label="Symbol"]
+  typeSymbol[label="TypeSymbol"]
+  termSymbol[label="TermSymbol"]
+  scopeSymbol[label="ScopeSymbol"]
+
+
+  symbol -> termSymbol
+  symbol -> typeSymbol
+  symbol -> scopeSymbol
+
+}
+

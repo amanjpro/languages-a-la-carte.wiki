@@ -5,7 +5,7 @@ implements the concept of languages à la carte, which is proposed by Amanj
 Sherwany and Nate Nystrom.
 
 This framework enables programming languages to be built on top of already
-existing languages. One can compose a complex programming languages by mixing
+existing languages. One can compose a complex programming languages from
 two simpler ones. With this framework, it is also possible to reuse an existing
 programming language partially and left out the features that are not needed
 for the new programming language.
@@ -35,6 +35,8 @@ This project is structured as follows:
 
 ## The general design
 
+### Abstract-syntax tree (AST)
+
 Every language has its own set of abstract-syntax trees (AST). In Sana,
 abstract syntax-trees are mostly immutable. The ASTs are solely designed to
 store information about the shape of a tree (program), but nothing beyond that.
@@ -63,3 +65,22 @@ this framework.
 - **UseTree:** is the parent for all trees that use defined trees, like
   _variable accesses_, _type accesses_ and _field selections_.
 - **Expr:** the parent of all other expressions and statements.
+
+
+### Symbols
+
+Name resolution is done with the help of symbols and symbol tables. Symbols
+like trees are meant to be extensible, but unlike trees they are mutable.
+Symbols store informations like lexical owners and types. The hierarchy of
+the symbols is shown below:
+
+[[dot/symbols.png|float]]
+
+- **Symbol:** is the parent of all symbols
+- **TypeSymbol:** the parent of the symbols of _TypeDef_ trees.
+- **TermSymbol:** the parent of the symbols of _TermDef_ trees.
+- **ScopeSymbol:** is the parent all symbols of trees that introduce a new
+  lexical scope and are not _TypeDefs_, like _block statements_.
+
+The trees that define symbols are: _TypeDefs_, _TermDefs_ and the trees that
+define a new lexical scope. The trees that use symbols are _UseTrees_.
