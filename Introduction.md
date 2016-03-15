@@ -32,3 +32,21 @@ This project is structured as follows:
   covered in detail the subsequent sections.
 - **tests:** tests are found here.
 - **project:** build description is here.
+
+## The general design
+
+Every language has its own set of abstract-syntax trees (AST). In Sana,
+abstract syntax-trees are mostly immutable. The ASTs are solely designed to
+store information about the shape of a tree (program), but nothing beyond that.
+For example, there is no dedicated field for position or type. The motivation
+behind this decision is to make the trees as extensible as possible.
+
+The only mutable part of tree nodes, is the attributes field which should never
+be accessed directly, it is used to extend trees with new fields (i.e. it
+implements the concept of open-classes). This is discussed in detail in a later
+section.
+
+The following diagram shows the hierarchy of the basic tree types provided by
+this framework.
+
+[[dot/trees.svg|float]]
