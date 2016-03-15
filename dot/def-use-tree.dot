@@ -1,19 +1,19 @@
 digraph Symbols {
 
 
-  defTree[label="DefTree"]
-  typeDef[label="TypeTree"]
-  termDef[label="TermTree"]
+  defTree[label="DefTree", color="pink", style="filled"]
+  typeDef[label="TypeTree", color="pink", style="filled"]
+  termDef[label="TermTree", color="pink", style="filled"]
 
   types[label="classes, interfaces, ...", shape="box"]
   terms[label="methods, variables, packages, ...", shape="box"]
 
-  useTree[label="UseTree"]
+  useTree[label="UseTree", style="filled", color="cyan"]
 
-  select[label="Select"]
-  simpleUseTree[label="SimpleUseTree"]
-  ident[label="Ident"]
-  typeUse[label="TypeUse"]
+  select[label="Select", style="filled", color="cyan"]
+  simpleUseTree[label="SimpleUseTree", style="filled", color="cyan"]
+  ident[label="Ident", style="filled", color="cyan"]
+  typeUse[label="TypeUse", style="filled", color="cyan"]
 
 
 
