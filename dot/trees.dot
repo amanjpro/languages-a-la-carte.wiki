@@ -1,0 +1,21 @@
+digraph Tree {
+  tree[label="Tree"]
+  namedTree[label="NamedTree"]
+  defTree[label="DefTree"]
+  useTree[label="UseTree"]
+  expr[label="Expr"]
+
+  typeDef[label="TypeDef"]
+  termDef[label="TermDef"]
+
+
+  tree -> namedTree
+  tree -> defTree
+  tree -> useTree
+  tree -> expr
+
+
+  defTree -> typeDef
+  defTree -> termDef
+}
+
