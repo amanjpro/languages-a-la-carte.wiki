@@ -67,6 +67,13 @@ this framework.
 - **Expr:** the parent of all other expressions and statements.
 
 
+The following diagram shows the relation between _DefTree_ and _UseTree_.
+
+[[dot/def-use-tree.png|float]]
+
+
+
+
 ### Symbols
 
 Name resolution is done with the help of symbols and symbol tables. Symbols
