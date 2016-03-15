@@ -1,39 +1,46 @@
 digraph Symbols {
-  useTree[label="useTree"]
-
-  simpleUseTree[label="SimpleUseTree"]
-  ident[label="Ident"]
-  typeUse[label="TypeUse"]
-
-  select[label="Select"]
-
 
 
   defTree[label="DefTree"]
   typeDef[label="TypeTree"]
   termDef[label="TermTree"]
 
+  types[label="classes, interfaces, ...", shape="box"]
+  terms[label="methods, variables, packages, ...", shape="box"]
 
-  useTree -> simpleUseTree
-  useTree -> select
+  useTree[label="UseTree"]
 
-  simpleUseTree -> ident
-  simpleUseTree -> typeUse
+  select[label="Select"]
+  simpleUseTree[label="SimpleUseTree"]
+  ident[label="Ident"]
+  typeUse[label="TypeUse"]
+
 
 
   defTree -> typeDef
-  defTree -> UseTree
+  defTree -> termDef
 
-  types[label="classes, interfaces, ..."]
 
-  terms[label="methods, variables, packages, ..."]
 
-  typeTree -> types
-  termTree -> terms
+  typeDef -> types[style="dashed"]
+  termDef -> terms[style="dashed"]
 
-  typeUse -> types
-  ident -> terms
 
-  select -> defTee
+
+
+
+
+  useTree -> select
+  useTree -> simpleUseTree -> ident
+
+  simpleUseTree -> typeUse
+
+
+  typeUse -> types[style="dotted"]
+  ident -> terms[style="dotted"]
+  select -> types[style="dotted"]
+  select -> terms[style="dotted"]
+
+
 }
 
