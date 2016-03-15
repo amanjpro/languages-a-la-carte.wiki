@@ -71,7 +71,12 @@ The following diagram shows the relation between _DefTree_ and _UseTree_.
 
 [[dot/def-use-tree.png|float]]
 
-
+In the above diagram, the pink nodes are the nodes that define new names. The
+cyan ones are the trees that point to the names (use the names) that have
+already been defined by the _DefTree_s. The rectangular nodes are the examples
+of types and terms. The solid arrows mean "inherited-by", the dashed arrows
+mean "define" and the dotted arrows mean "use". As per the above diagram,
+_Select_ can be used to either point to type names or term names.
 
 
 ### Symbols
