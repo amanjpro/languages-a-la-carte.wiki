@@ -148,6 +148,7 @@ This is a simple language module which introduces the base components of the
 Sana framework. This language has no phase family and it only introduces the
 most basic AST types. This language module is language agnostic. The ASTs that
 are defined in this language module are as follows.
+
 [[dot/tiny-trees.png|float]]
 
 #### calcj
@@ -155,36 +156,42 @@ are defined in this language module are as follows.
 This language module is builds on top of _primj_. It introduces all primitive
 arithmetic and logic operations of Java. It also introduces primitive data
 types. The solid nodes in the following diagram is the trees that are defined
-in this language module..
-[[dot/calcj-tree.png|float]]
+in this language module.
+
+[[dot/calcj-trees.png|float]]
 
 The only phase family introduced in this language module is typer for type
 checking.
 
 primj: primitives in Java
-[[dot/primj-tree.png|float]]
+
+[[dot/primj-trees.png|float]]
 
 brokenj: switch, break, continue, label
-[[dot/brokenj-tree.png|float]]
+
+[[dot/brokenj-trees.png|float]]
 
 ooj: classes, fields, methods, constructor, super, select, this, new, null
-[[dot/ooj-tree.png|float]]
+
+[[dot/ooj-trees.png|float]]
 
 arrayj: arrays and array literals
-[[dot/arrayj-tree.png|float]]
+
+[[dot/arrayj-trees.png|float]]
 
 arrooj: arrays and array literals
 
 robustj: exception handling
-[[dot/arrooj-tree.png|float]]
+
+[[dot/arrooj-trees.png|float]]
 
 dynj: cast and isinstanceof
 
 ppj: synchronized and volatile
-[[dot/ppj-tree.png|float]]
+
+[[dot/ppj-trees.png|float]]
 
 modulej: imports and class loaders
-[[dot/modulej-tree.png|float]]
 
+[[dot/modulej-trees.png|float]]
 
-Again
