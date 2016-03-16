@@ -33,9 +33,9 @@ This project is structured as follows:
 - **tests:** tests are found here.
 - **project:** build description is here.
 
-## The general design
+## The General Design
 
-### Abstract-syntax trees (AST)
+### Abstract-Syntax Trees (AST)
 
 Every language has its own set of abstract-syntax trees (AST). In Sana,
 abstract syntax-trees are mostly immutable. The ASTs are solely designed to
@@ -129,7 +129,6 @@ phase family and an AST type is a phase component.
 | variable  |     X     |     X     |     X     |
 | literal   |           |           |     X     |
 | class     |     X     |     X     |     X     |
-| etc       |           |           |           |
 
 A language in Sana called **language module** can have any of phase families
 and phase components.
@@ -139,3 +138,7 @@ and phase components.
 Sana can be used with any parsers, in fact it does not have any special support
 for any parsers. The available language modules all use _ANTLR 4_, but using
 parsers generated with tools other than ANTLR should be straight forward.
+
+
+## Available Language Modules
+
