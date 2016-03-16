@@ -59,8 +59,8 @@ this framework.
   _variables_ and _identifiers_.
 - **DefTree:** is the parent of all trees that define new names, like
   _classes_, _variables_ and _methods_.
-  - **TypeDef:** for trees that define new types, like: _classes_.
-  - **TermDef:** for trees that define new terms, like: _variables_,
+  - **TypeTree:** for trees that define new types, like: _classes_.
+  - **TermTree:** for trees that define new terms, like: _variables_,
     _methods_ and _packages_.
 - **UseTree:** is the parent for all trees that use defined trees, like
   _variable accesses_, _type accesses_ and _field selections_.
@@ -89,12 +89,12 @@ the symbols is shown below:
 [[dot/symbols.png|float]]
 
 - **Symbol:** is the parent of all symbols
-- **TypeSymbol:** the parent of the symbols of _TypeDef_ trees.
-- **TermSymbol:** the parent of the symbols of _TermDef_ trees.
+- **TypeSymbol:** the parent of the symbols of _TypeTree_ trees.
+- **TermSymbol:** the parent of the symbols of _TermTree_ trees.
 - **ScopeSymbol:** is the parent of all symbols of trees that introduce a new
-  lexical scope and are not _TypeDefs_, like _block statements_.
+  lexical scope and are not _DefTrees_, like _block statements_.
 
-The trees that define symbols are: _TypeDefs_, _TermDefs_ and the trees that
+The trees that define symbols are: _TypeTrees_, _TermTrees_ and the trees that
 define a new lexical scope. The trees that use symbols are _UseTrees_.
 
 
@@ -130,8 +130,8 @@ phase family and an AST type is a phase component.
 | literal   |           |           |     X     |
 | class     |     X     |     X     |     X     |
 
-A language in Sana called **language module** can have any of phase families
-and phase components.
+A language in Sana, called **language module**, can have any number of phase
+families and phase components.
 
 ## Parsing
 
@@ -142,3 +142,46 @@ parsers generated with tools other than ANTLR should be straight forward.
 
 ## Available Language Modules
 
+#### tiny
+
+This is a simple language module which introduces the base components of the
+Sana framework. This language has no phase family and it only introduces the
+most basic AST types. This language module is language agnostic. The ASTs that
+are defined in this language module are as follows.
+[[dot/tiny-trees.png|float]]
+
+#### calcj
+
+This language module is builds on top of _primj_. It introduces all primitive
+arithmetic and logic operations of Java. It also introduces primitive data
+types. The solid nodes in the following diagram is the trees that are defined
+in this language module..
+[[dot/calcj-tree.png|float]]
+
+The only phase family introduced in this language module is typer for type
+checking.
+
+primj: primitives in Java
+[[dot/primj-tree.png|float]]
+
+brokenj: switch, break, continue, label
+[[dot/brokenj-tree.png|float]]
+
+ooj: classes, fields, methods, constructor, super, select, this, new, null
+[[dot/ooj-tree.png|float]]
+
+arrayj: arrays and array literals
+[[dot/arrayj-tree.png|float]]
+
+arrooj: arrays and array literals
+
+robustj: exception handling
+[[dot/arrooj-tree.png|float]]
+
+dynj: cast and isinstanceof
+
+ppj: synchronized and volatile
+[[dot/ppj-tree.png|float]]
+
+modulej: imports and class loaders
+[[dot/modulej-tree.png|float]]
