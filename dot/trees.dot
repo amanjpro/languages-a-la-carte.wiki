@@ -5,8 +5,8 @@ digraph Tree {
   useTree[label="UseTree"]
   expr[label="Expr"]
 
-  typeDef[label="TypeDef"]
-  termDef[label="TermDef"]
+  typeTree[label="TypeTree"]
+  termTree[label="TermTree"]
 
 
   tree -> namedTree
@@ -15,7 +15,7 @@ digraph Tree {
   tree -> expr
 
 
-  defTree -> typeDef
-  defTree -> termDef
+  defTree -> typeTree
+  defTree -> termTree
 }
 

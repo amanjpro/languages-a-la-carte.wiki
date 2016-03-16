@@ -1,0 +1,46 @@
+digraph OojTree {
+  tree[label="Tree", style="dotted"]
+  useTree[label="UseTree", style="dotted"]
+  namedTree[label="NamedTree", style="dotted"]
+  expr[label="Expr", style="dotted"]
+  termTree[label="TermTree", style="dotted"]
+  typeTree[label="TypeTree", style="dotted"]
+
+  program[label="Program"]
+  cunit[label="CompilationUnit"]
+  pkg[label="PackageDef"]
+  class[label="ClassDef"]
+  mthd[label="MethodDef"]
+  template[label="Template"]
+  this[label="This"]
+  super[label="Super"]
+  select[label="Select"]
+  new[label="New"]
+
+
+
+  tree -> useTree
+  tree -> namedTree
+  tree -> expr
+
+  namedTree -> termTree
+  namedTree -> typeTree
+
+  tree -> program
+  tree -> cunit
+  tree -> template
+
+  namedTree -> pkg
+
+  typeTree -> class
+  termTree -> mthd
+
+
+  expr -> new
+  expr -> this
+  expr -> super
+
+  useTree -> select
+  expr -> select
+}
+

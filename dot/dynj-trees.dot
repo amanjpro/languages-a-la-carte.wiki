@@ -1,0 +1,10 @@
+digraph PpjTree {
+  expr[label="Expr", style="dotted"]
+
+  syncrhonized[label="Synchronized"]
+
+
+
+  expr -> synchronized
+}
+

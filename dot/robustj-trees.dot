@@ -1,0 +1,24 @@
+digraph RobustjTree {
+  tree[label="Tree", style="dotted"]
+  expr[label="Expr", style="dotted"]
+  termTree[label="TermTree", style="dotted"]
+
+  throw[label="Throw"]
+  try[label="Try"]
+  catch[label="Catch"]
+  mthd[label="MethodDef"]
+
+
+
+  tree -> expr
+  tree -> termTree
+
+
+  termTree -> mthd
+
+
+  expr -> throw
+  expr -> catch
+  expr -> try
+}
+

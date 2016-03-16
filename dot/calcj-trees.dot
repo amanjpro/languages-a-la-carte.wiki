@@ -1,0 +1,14 @@
+digraph CalcjTree {
+  expr[label="Expr", style="dotted"]
+
+  literal[label="Literal"]
+  binary[label="Binary"]
+  unary[label="Unary"]
+  cast[label="Cast"]
+
+  expr -> literal
+  expr -> binary
+  expr -> unary
+  expr -> cast
+}
+

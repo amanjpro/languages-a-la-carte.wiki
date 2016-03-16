@@ -1,0 +1,10 @@
+digraph ModulejTree {
+  tree[label="Tree", style="dotted"]
+
+  import[label="Import"]
+
+
+
+  tree -> import
+}
+

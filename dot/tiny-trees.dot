@@ -1,0 +1,33 @@
+digraph TinyTree {
+  tree[label="Tree"]
+  namedTree[label="NamedTree"]
+  defTree[label="DefTree"]
+  useTree[label="UseTree"]
+  expr[label="Expr"]
+
+  typeTree[label="TypeTree"]
+  termTree[label="TermTree"]
+
+  simpleUseTre[label="SimpleUseTree"]
+  typeUse[label="TypeUse"]
+  ident[label="Ident"]
+  noTree[label="NoTree"]
+
+  tree -> namedTree
+  tree -> expr
+
+
+  defTree -> typeTree
+  defTree -> termTree
+
+  useTree -> simpleUseTre
+  simpleUseTre -> ident
+  simpleUseTre -> typeUse
+
+  expr -> noTree
+
+  expr -> useTree
+  namedTree -> useTree
+  namedTree -> defTree
+}
+

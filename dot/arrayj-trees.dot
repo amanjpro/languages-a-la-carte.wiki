@@ -1,0 +1,20 @@
+digraph ArrayjTree {
+  tree[label="Tree", style="dotted"]
+  useTree[label="UseTree", style="dotted"]
+  expr[label="Expr", style="dotted"]
+
+  access[label="ArrayAccess"]
+  init[label="ArrayInitializer"]
+  atuse[label="ArrayTypeUse"]
+  creation[label="ArrayCreation"]
+
+
+  tree -> useTree
+  tree -> expr
+
+  expr -> access
+  expr -> init
+  expr -> creation
+  useTree -> atuse
+}
+

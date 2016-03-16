@@ -2,8 +2,8 @@ digraph Symbols {
 
 
   defTree[label="DefTree", color="pink", style="filled"]
-  typeDef[label="TypeTree", color="pink", style="filled"]
-  termDef[label="TermTree", color="pink", style="filled"]
+  typeTree[label="TypeTree", color="pink", style="filled"]
+  termTree[label="TermTree", color="pink", style="filled"]
 
   types[label="classes, interfaces, ...", shape="box"]
   terms[label="methods, variables, packages, ...", shape="box"]
@@ -17,13 +17,13 @@ digraph Symbols {
 
 
 
-  defTree -> typeDef
-  defTree -> termDef
+  defTree -> typeTree
+  defTree -> termTree
 
 
 
-  typeDef -> types[style="dashed"]
-  termDef -> terms[style="dashed"]
+  typeTree -> types[style="dashed"]
+  termTree -> terms[style="dashed"]
 
 
 

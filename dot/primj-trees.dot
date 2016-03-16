@@ -1,0 +1,35 @@
+digraph PrimjTree {
+  tree[label="Tree", style="dotted"]
+  expr[label="Expr", style="dotted"]
+  termTree[label="TermTree", style="dotted"]
+
+  program[label="Program"]
+  methodDef[label="MethodDef"]
+  valDef[label="ValDef"]
+  return[label="Return"]
+  block[label="Block"]
+  assign[label="Assign"]
+  if[label="If"]
+  while[label="While"]
+  for[label="For"]
+  ternary[label="Ternary"]
+  apply[label="Apply"]
+
+  tree -> program
+  tree -> expr
+  tree -> termTree
+
+  termTree -> methodDef
+  termTree -> valDef
+
+  expr -> return
+  expr -> block
+  expr -> assign
+  expr -> if
+  expr -> while
+  expr -> for
+  expr -> ternary
+  expr -> apply
+
+}
+

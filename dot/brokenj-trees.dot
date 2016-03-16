@@ -1,0 +1,24 @@
+digraph BrokenjTree {
+  tree[label="Tree", style="dotted"]
+  namedTree[label="NamedTree", style="dotted"]
+  expr[label="Expr", style="dotted"]
+
+  case[label="Program"]
+  switch[label="Program"]
+  lbl[label="Program"]
+  continue[label="Program"]
+  break[label="Program"]
+
+
+  tree -> expr
+  tree -> namedTree
+  tree -> case
+
+  namedTree -> lbl
+
+  expr -> switch
+  expr -> lbl
+  expr -> continue
+  expr -> break
+}
+
