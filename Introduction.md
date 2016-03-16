@@ -57,7 +57,7 @@ this framework.
 - **Tree:** is the parent of all AST trees
 - **NamedTree:** is the parent of all trees that have a name field, like
   _variables_ and _identifiers_.
-- **DefTree:** is the parent of all trees that define new names. like
+- **DefTree:** is the parent of all trees that define new names, like
   _classes_, _variables_ and _methods_.
   - **TypeDef:** for trees that define new types, like: _classes_.
   - **TermDef:** for trees that define new terms, like: _variables_,
@@ -91,7 +91,7 @@ the symbols is shown below:
 - **Symbol:** is the parent of all symbols
 - **TypeSymbol:** the parent of the symbols of _TypeDef_ trees.
 - **TermSymbol:** the parent of the symbols of _TermDef_ trees.
-- **ScopeSymbol:** is the parent all symbols of trees that introduce a new
+- **ScopeSymbol:** is the parent of all symbols of trees that introduce a new
   lexical scope and are not _TypeDefs_, like _block statements_.
 
 The trees that define symbols are: _TypeDefs_, _TermDefs_ and the trees that
@@ -102,3 +102,34 @@ define a new lexical scope. The trees that use symbols are _UseTrees_.
 
 Types are used to represent the type information of trees. Every tree and
 symbol can have a type.
+
+
+## Compilation
+
+Sana like traditional compilers has a number of compilation passes (compilation
+phases). Each compilation pass is responsible of a single action, for example
+_namer_ is responsible of name resolution, _typer_ is responsible of type
+checking. In Sana a compilation pass is called **phase family**. A phase family
+can transform ASTs, called **transformation family**; or simply just perform
+some checks, called **checker family**.
+
+Each phase family consists of a number of **phase components**. Each phase
+component is responsible of performing an action on a single type of ASTs.  For
+example, a phase component for type-checking variable definitions, another one
+for type-checking methods and so on. Like phase families, phase components can
+either transform ASTs (**transformation component**), or perform type-checking
+only (**checker component**). Any set of phase components can be combined to
+form a phase family. The below table shows the relationship between AST types
+and phase families in Sana framework. A marked intersection cell between a
+phase family and an AST type is a phase component.
+
+| AST       | namer     | TypeCheck | Code Gen  |
+|:——————————|:—————————:|:—————————:|:—————————:|
+| lambda    |     X     |     X     |     X     |
+| variable  |     X     |     X     |     X     |
+| literal   |           |           |     X     |
+| class     |     X     |     X     |     X     |
+| etc       |           |           |           |
+
+A language in Sana called **language module** can have any of phase families
+and phase components.
