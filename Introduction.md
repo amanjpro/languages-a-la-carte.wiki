@@ -183,7 +183,7 @@ arrooj: arrays and array literals
 
 robustj: exception handling
 
-[[dot/arrooj-trees.png|float]]
+[[dot/robustj-trees.png|float]]
 
 dynj: cast and isinstanceof
 
