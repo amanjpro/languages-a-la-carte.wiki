@@ -123,8 +123,8 @@ form a phase family. The below table shows the relationship between AST types
 and phase families in Sana framework. A marked intersection cell between a
 phase family and an AST type is a phase component.
 
-| AST       | namer     | TypeCheck | Code Gen  |
-|:——————————|:—————————:|:—————————:|:—————————:|
+| AST       | namer     | typer     | codegen   |
+|:----------|:---------:|:---------:|:---------:|
 | lambda    |     X     |     X     |     X     |
 | variable  |     X     |     X     |     X     |
 | literal   |           |           |     X     |
