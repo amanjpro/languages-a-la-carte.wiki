@@ -27,3 +27,6 @@ Temporary Items
 
 # swap files
 *.swp
+
+# HTML files
+*.html
