@@ -191,6 +191,9 @@ runs performs type-checking. The last phase is _shape checking_ to validate the
 shape of the tree. For example, shape checking rules out a parameter that have
 _right-hand side_.
 
+#### dcct
+To be added
+
 #### brokenj
 
 This language module builds on top of _primj_ and introduces switch statements,
