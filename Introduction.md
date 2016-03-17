@@ -51,7 +51,7 @@ section.
 The following diagram shows the hierarchy of the basic tree types provided by
 this framework.
 
-[[dot/trees.png|float]]
+[[resources/diagrams/trees.png|float]]
 
 
 - **Tree:** is the parent of all AST trees
@@ -69,7 +69,7 @@ this framework.
 
 The following diagram shows the relation between _DefTree_ and _UseTree_.
 
-[[dot/def-use-tree.png|float]]
+[[resources/diagrams/def-use-tree.png|float]]
 
 In the above diagram, the pink nodes are the nodes that define new names. The
 cyan ones are the trees that point to the names (use the names) that have
@@ -86,7 +86,7 @@ like trees are meant to be extensible, but unlike trees they are mutable.
 Symbols store informations like lexical owners and types. The hierarchy of
 the symbols is shown below:
 
-[[dot/symbols.png|float]]
+[[resources/diagrams/symbols.png|float]]
 
 - **Symbol:** is the parent of all symbols
 - **TypeSymbol:** the parent of the symbols of _TypeTree_ trees.
@@ -149,7 +149,7 @@ Sana framework. This language has no phase family and it only introduces the
 most basic AST types. This language module is language agnostic. The ASTs that
 are defined in this language module are as follows.
 
-[[dot/tiny-trees.png|float]]
+[[resources/diagrams/tiny-trees.png|float]]
 
 #### calcj
 
@@ -158,40 +158,40 @@ arithmetic and logic operations of Java. It also introduces primitive data
 types. The solid nodes in the following diagram is the trees that are defined
 in this language module.
 
-[[dot/calcj-trees.png|float]]
+[[resources/diagrams/calcj-trees.png|float]]
 
 The only phase family introduced in this language module is typer for type
 checking.
 
 primj: primitives in Java
 
-[[dot/primj-trees.png|float]]
+[[resources/diagrams/primj-trees.png|float]]
 
 brokenj: switch, break, continue, label
 
-[[dot/brokenj-trees.png|float]]
+[[resources/diagrams/brokenj-trees.png|float]]
 
 ooj: classes, fields, methods, constructor, super, select, this, new, null
 
-[[dot/ooj-trees.png|float]]
+[[resources/diagrams/ooj-trees.png|float]]
 
 arrayj: arrays and array literals
 
-[[dot/arrayj-trees.png|float]]
+[[resources/diagrams/arrayj-trees.png|float]]
 
 arrooj: arrays and array literals
 
 robustj: exception handling
 
-[[dot/robustj-trees.png|float]]
+[[resources/diagrams/robustj-trees.png|float]]
 
 dynj: cast and isinstanceof
 
 ppj: synchronized and volatile
 
-[[dot/ppj-trees.png|float]]
+[[resources/diagrams/ppj-trees.png|float]]
 
 modulej: imports and class loaders
 
-[[dot/modulej-trees.png|float]]
+[[resources/diagrams/modulej-trees.png|float]]
 

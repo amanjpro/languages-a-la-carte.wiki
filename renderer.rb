@@ -11,7 +11,7 @@
 ARGV.each do|file|
   require 'github/markup'
   content = GitHub::Markup.render(file, File.read(file))
-  fname = file[0..-3] + "html"
+  fname = "resources/html/" + file[0..-3] + "html"
   output = File.open(fname, "w")
   begin
     output.write(content)
