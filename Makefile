@@ -19,6 +19,7 @@ diagrams: resources/dot/*.dot
 	dot -Tpng resources/dot/robustj-trees.dot -o resources/diagrams/robustj-trees.png
 	dot -Tpng resources/dot/ppj-trees.dot -o resources/diagrams/ppj-trees.png
 	dot -Tpng resources/dot/modulej-trees.dot -o resources/diagrams/modulej-trees.png
+	dot -Tpng resources/dot/language-modules.dot -o resources/diagrams/language-modules.png
 
 clean:
 	rm resources/html/*.html

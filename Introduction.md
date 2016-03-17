@@ -280,7 +280,10 @@ solid nodes in the following diagram shows the added AST types by this module.
 [[resources/diagrams/modulej-trees.png|float]]
 
 This language module has all the compilation phases as _ppj_. This module
-implements all the features introduced by `Java 1.0`.
+implements all the features introduced by `Java 1.0`. The following diagram
+shows the relationship between the language modules in Sana.
+
+[[resources/diagram/language-modules.png|float]]
 
 
 ## Directory Structure

@@ -1,0 +1,30 @@
+digraph LangModules {
+  tiny[label="tiny"]
+  calcj[label="calcj"]
+  primj[label="primj"]
+  dcct[label="dcct"]
+  brokenj[label="brokenj"]
+  ooj[label="ooj"]
+  arrayj[label="arrayj"]
+  arrooj[label="arrooj"]
+  robustj[label="robustj"]
+  dynj[label="dynj"]
+  ppj[label="ppj"]
+  modulej[label="modulej"]
+
+
+  calcj -> tiny
+  primj -> calcj
+  dcct    -> primj
+  brokenj -> primj
+  arrayj -> brokenj
+  ooj -> brokenj
+  arrooj -> ooj
+  arrooj -> arrayj
+  robustj -> arrooj
+  dynj -> robustj
+  ppj -> dynj
+  modulej -> ppj
+
+}
+
