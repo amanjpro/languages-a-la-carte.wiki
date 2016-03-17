@@ -30,10 +30,10 @@ digraph OojTree {
   tree -> cunit
   tree -> template
 
-  namedTree -> pkg
 
   typeTree -> class
   termTree -> mthd
+  termTree -> pkg
 
 
   expr -> new
