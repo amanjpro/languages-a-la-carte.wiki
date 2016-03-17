@@ -159,7 +159,7 @@ are defined in this language module are as follows.
 
 #### calcj
 
-This language module is builds on top of _primj_. It introduces all primitive
+This language module is builds on top of _tiny_. It introduces all primitive
 arithmetic and logic operations of Java. It also introduces primitive data
 types. The solid nodes in the following diagram is the trees that are defined
 in this language module.
@@ -169,9 +169,27 @@ in this language module.
 The only phase family introduced in this language module is typer for type
 checking.
 
-primj: primitives in Java
+#### primj
+
+This language module builds on top of _primj_ and introduces functions,
+variables, block statements, for loop, while loop, do-while loop, if-else
+statements, ternary (conditional) expressions, return statements, assign
+statements and function application. This is the first language which
+introduces mutability and defines and uses names. Names are defined by both
+`MethodDef` and `ValDef` and used by `Ident` and `TypeUse`. AST types in this
+language module that can define a new symbol are: `MethodDef`, `ValDef`,
+`Block` are `For`. The reason `Block` and `For` define their own symbols is
+because they define new lexical scopes. The solid nodes in the following
+diagram shows the added AST types by this language module.
 
 [[resources/diagrams/primj-trees.png|float]]
+
+This phase introduces _symbol assigner_ phase family to assign symbols to trees
+that define new symbols and assign lexical owners to every trees. Then the
+_namer_ phase runs and binds the uses to definitions. Then the _typer_ phase
+runs performs type-checking. The last phase is _shape checking_ to validate the
+shape of the tree. For example, shape checking rules out a parameter that have
+_right-hand side_.
 
 brokenj: switch, break, continue, label
 
