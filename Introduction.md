@@ -292,8 +292,10 @@ shows the relationship between the language modules in Sana.
 ## Directory Structure
 ## Utility Classes
 ## Creating and Copying Trees
+## Adding New Attributes to Trees
 ## Adding New AST Types
 ## Adding New Phase Components
 ## Adding New Phase Families
 ## Creating a Language Module
+## How to Plan Your New Language
 ## Contributing
