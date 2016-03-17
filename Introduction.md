@@ -78,6 +78,12 @@ of types and terms. The solid arrows mean "inherited-by", the dashed arrows
 mean "define" and the dotted arrows mean "use". As per the above diagram,
 _Select_ can be used to either point to type names or term names.
 
+```
+In Sana the name of AST trees that are supposed to be instantiated (like
+ValDef, ClassDef and Ident) end by Api (for example ValDefApi, ClassDefApi and
+IdentApi). But the trees that are not supposed to be instantiated directly
+(like Expr and Tree) do not end with Api.
+```
 
 ### Symbols
 
