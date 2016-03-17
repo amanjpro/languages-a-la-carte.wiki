@@ -171,7 +171,7 @@ checking.
 
 #### primj
 
-This language module builds on top of _primj_ and introduces functions,
+This language module builds on top of _calcj_ and introduces functions,
 variables, block statements, for loop, while loop, do-while loop, if-else
 statements, ternary (conditional) expressions, return statements, assign
 statements and function application. This is the first language which
@@ -191,19 +191,62 @@ runs performs type-checking. The last phase is _shape checking_ to validate the
 shape of the tree. For example, shape checking rules out a parameter that have
 _right-hand side_.
 
-brokenj: switch, break, continue, label
+#### brokenj
+
+This language module builds on top of _primj_ and introduces switch statements,
+break statements, continue statements and labeled statements. The solid nodes
+in the following diagram shows the added AST types by this language module.
 
 [[resources/diagrams/brokenj-trees.png|float]]
 
-ooj: classes, fields, methods, constructor, super, select, this, new, null
+This module has all the compilation phases that have been introduced by _primj_
+and adds two more checks that are meant to run after shape-checking. The first
+added phase is label-checker to check the validity of labeled statements. The
+other added phase is jump-checker which checks the validity of continue and
+break statements.
 
-[[resources/diagrams/ooj-trees.png|float]]
+#### arrayj
 
-arrayj: arrays and array literals
+This language module is based on top of _brokenj_, and introduces array
+initializers, array accesses, array creation statements and array types.
+`ArrayTypeUse` is a subtype of `UseTree` to indicate that the type is being
+used is actually an array. The solid nodes in the following diagram is the
+added trees by this language module.
 
 [[resources/diagrams/arrayj-trees.png|float]]
 
-arrooj: arrays and array literals
+This language module does not add any new compilation phases.
+
+#### ooj
+
+This module builds on top of _brokenj_ and introduces: classes, fields,
+methods, constructors, qualified names, super and this references, new
+statements, null references and packages, the concept of compilation units.
+This language in this module is object-oriented and it has method overloading.
+The AST types that define new symbols are: `ClassDef`, `PackageDef`,
+`CompilationUnit`, `MethodDef`, `ValDef`, `For`, `Block`. The AST types that
+can use symbols are: `Ident`, `Select`, `TypeUse`. This dotted nodes in the
+following diagram are the added AST types by this language module.
+
+[[resources/diagrams/ooj-trees.png|float]]
+
+Compilation process in this module is more complicated than previous ones. It
+also starts by symbol-assigner phase, which follows by namer phase. Then a new
+phase is introduced called def-typer which assigns type to the top-level trees
+like classes, fields, constructors and methods. Then a simple constant-folding
+is performed, this phase important to type-check the guards of case statements.
+At this point, the typer phase is executed which rules out invalid programs.
+Then, shape-checker, label-checker and jump-checker phases are followed. Then,
+another check is performed to rule out forward referencing, called
+forward-ref-checker, which is followed by constructor-checker to validate the
+correctness of constructors. And finally, a flow-analyzer is run to check
+against the usage of uninitialized variables and unreachable statements.
+
+
+#### arrooj
+
+This language introduces a new object-oriented language by composing `ooj` with
+`arrayj`. The compilation process is similar the compilation process of `ooj`.
 
 robustj: exception handling
 
