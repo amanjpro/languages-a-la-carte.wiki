@@ -225,7 +225,7 @@ statements, null references and packages, the concept of compilation units.
 This language in this module is object-oriented and it has method overloading.
 The AST types that define new symbols are: `ClassDef`, `PackageDef`,
 `CompilationUnit`, `MethodDef`, `ValDef`, `For`, `Block`. The AST types that
-can use symbols are: `Ident`, `Select`, `TypeUse`. This dotted nodes in the
+can use symbols are: `Ident`, `Select`, `TypeUse`. This solid nodes in the
 following diagram are the added AST types by this language module.
 
 [[resources/diagrams/ooj-trees.png|float]]
@@ -248,17 +248,36 @@ against the usage of uninitialized variables and unreachable statements.
 This language introduces a new object-oriented language by composing `ooj` with
 `arrayj`. The compilation process is similar the compilation process of `ooj`.
 
-robustj: exception handling
+#### robustj
+
+Robustj introduces exception handling to _arrooj_, it introduces: try-catch,
+throw statements, and methods with throws clause. The solid nodes in the
+following diagram are the added AST types by this language module.
 
 [[resources/diagrams/robustj-trees.png|float]]
 
-dynj: cast and isinstanceof
+This phase has all the compilation phases as _arrooj_ and adds a phase to the
+correctness check exceptions.
 
-ppj: synchronized and volatile
+#### dynj
+
+This language module builds on top of _robustj_ and adds `instanceof` binary
+operation. It has all the compilation phases as _robustj_.
+
+#### ppj
+
+This language module builds on top of _dynj_ and adds synchronized blocks. The solid
+nodes in the following diagram shows the added AST types by this module. This
+language module has all the compilation phases as _dynj_.
 
 [[resources/diagrams/ppj-trees.png|float]]
 
-modulej: imports and class loaders
+#### modulej
+
+This language module builds on top of _ppj_ and adds import statements. The
+solid nodes in the following diagram shows the added AST types by this module.
 
 [[resources/diagrams/modulej-trees.png|float]]
 
+This language module has all the compilation phases as _ppj_. This module
+implements all the features introduced by `Java 1.0`.
