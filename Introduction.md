@@ -324,7 +324,28 @@ not all of the sub-projects need all of them.
     - **eval:** constant-folding components are here.
 
 ## Utility Classes
+
+ASTs, types and symbols have utility classes named TreeUtils, TypeUtils and
+SymbolUtils respectively. They contain various utility methods to compute
+information. Most of the language modules extend these three classes to
+specialize them for their own uses.
+
+These utility classes are imported statically, that means if you wanted to
+override a method in them, you need to override all the components of your
+language module that uses the overridden method, to point to the new method.
+
 ## Creating and Copying Trees
+
+All the concrete AST trees presented in Sana are private to their packages,
+that is to enforce using factories for creating them. Every tree has its own
+factory which simply adds mk to the name of the tree in question, for example
+the factory method for `Ident` is called `mkIdent`.
+
+Trees should only be duplicated (or copied) using the copier methods ---copiers
+make sure that all attributes attached to a tree is also copied. Every tree has
+a copier with copy added to the name of the tree, for example the name for
+`Ident` copier is `copyIdent`.
+
 ## Adding New Attributes to Trees
 ## Adding New AST Types
 ## Adding New Phase Components
