@@ -507,7 +507,7 @@ ASTs too. Transformation components take a parameter of type `T` and return a
 value of type `R`, while checker components take a parameter of type `T` and
 return `Unit`. Both `TransformationComponent` and `CheckerComponent` extend a
 trait called `PhaseComponent`, which defines a method called `family`, to link
-all instances of \texttt{PhaseComponent}s together.  The listing below shows
+all instances of `PhaseComponent`s together.  The listing below shows
 the typer component for the _enhanced for_ defined earlier.
 
 ```scala
