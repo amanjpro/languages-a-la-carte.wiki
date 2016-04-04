@@ -71,5 +71,3 @@ define a new lexical scope. The trees that use symbols are _UseTrees_.
 
 Types are used to represent the type information of trees. Every tree and
 symbol can have a type.
-
-[[Compilation]]

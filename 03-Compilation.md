@@ -24,5 +24,3 @@ phase family and an AST type is a phase component.
 
 A language in Sana, called **language module**, can have any number of phase
 families and phase components.
-
-[[Parsing]]
