@@ -507,7 +507,7 @@ ASTs too. Transformation components take a parameter of type `T` and return a
 value of type `R`, while checker components take a parameter of type `T` and
 return `Unit`. Both `TransformationComponent` and `CheckerComponent` extend a
 trait called `PhaseComponent`, which defines a method called `family`, to link
-all instances of \texttt{PhaseComponent}s together.  The listing below shows
+all instances of `PhaseComponent`s together.  The listing below shows
 the typer component for the _enhanced for_ defined earlier.
 
 ```scala
@@ -621,8 +621,8 @@ object TyperFamily extends TyperFamily
 The `family` method of component classes call the `family` method defined in
 the outer trait (i.e. the TyperFamily trait). On the other hand, the outer
 `family` method of the PhaseFamily combines all the components using
-\texttt{orElse} and calls the input on the resulting partial function. If there
-is no component that can handle the input \texttt{MatchError} exception is
+`orElse` and calls the input on the resulting partial function. If there
+is no component that can handle the input `MatchError` exception is
 thrown.
 
 
