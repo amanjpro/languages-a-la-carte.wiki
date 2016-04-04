@@ -1,5 +1,3 @@
-## Trees, Symbols and Types
-
 ### Abstract-Syntax Trees (AST)
 
 Every language has its own set of abstract-syntax trees (AST). In Sana,
@@ -74,4 +72,4 @@ define a new lexical scope. The trees that use symbols are _UseTrees_.
 Types are used to represent the type information of trees. Every tree and
 symbol can have a type.
 
-
+[[Compilation]]
