@@ -7,5 +7,3 @@ Trees should only be duplicated (or copied) using the copier methods ---copiers
 make sure that all attributes attached to a tree is also copied. Every tree has
 a copier with copy added to the name of the tree, for example the name for
 `Ident` copier is `copyIdent`.
-
-[[Adding-New-Attributes-to-Trees]]
