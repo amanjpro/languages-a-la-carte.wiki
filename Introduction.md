@@ -653,5 +653,10 @@ and instantiate all the phases that a module will have. For more information
 please refer to: `primj/Compiler.scala`, `primj/Main.scala`, `primj/phases` and
 `primj/PrimjNodes.scala`.
 
-## How to Plan Your New Language
 ## Contributing
+
+1. Fork it!
+2. Join us on freenode: #sanacompiler
+3. Experiment with the module system of Sana
+4. Play with Sana more and implement a language feature on top of an existing language.
+4. Report bugs
