@@ -17,4 +17,4 @@ This project is structured as follows:
 - **tests:** tests are found here.
 - **project:** build description is here.
 
-[[Trees, Symbols and Types]]
+[[Trees,-Symbols-and-Types]]
