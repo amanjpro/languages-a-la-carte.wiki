@@ -34,5 +34,3 @@ object Implicits {
 Whenever we want to use this newly added attribute, we need to import the
 contents of the `Implicits` object.
 
-[[Adding-New-AST-Types]]
-
