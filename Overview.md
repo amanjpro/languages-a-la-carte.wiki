@@ -1,5 +1,3 @@
-## Overview
-
 This project is structured as follows:
 
 - **framework:** contains the necessary bits to implement languages à la carte.
@@ -19,3 +17,4 @@ This project is structured as follows:
 - **tests:** tests are found here.
 - **project:** build description is here.
 
+[[Trees, Symbols and Types]]
