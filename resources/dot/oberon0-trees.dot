@@ -1,0 +1,21 @@
+digraph Oberon0Tree {
+  tree[label="Tree", style="dotted"]
+  defTree[label="DefTree", style="dotted"]
+  termTree[label="TermTree", style="dotted"]
+  typeTree[label="TypeTree", style="dotted"]
+  useTree[label="UseTree", style="dotted"]
+
+  arrayTypeUse[label="ArrayTypeUse"]
+  moduleDef[label="ModuleDef"]
+  typeDef[label="TypeDef"]
+
+  tree -> defTree
+  tree -> useTree
+  defTree -> typeTree
+  defTree -> termTree
+
+  typeTree -> typeDef
+  termTree -> moduleDef
+  useTree -> arrayTypeUse
+}
+

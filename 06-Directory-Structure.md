@@ -29,3 +29,4 @@ not all of the sub-projects need all of them.
     - **typechecker:** everything related to type-checking and AST validity
       checking go here, like: def-typers, typers, shape-checkers and others.
     - **eval:** constant-folding components are here.
+    - **codegen:** code-generation components and classes go here.

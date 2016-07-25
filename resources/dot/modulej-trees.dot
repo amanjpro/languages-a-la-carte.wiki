@@ -2,9 +2,11 @@ digraph ModulejTree {
   tree[label="Tree", style="dotted"]
 
   import[label="Import"]
+  cunit[label="CompilatUnit"]
 
 
 
   tree -> import
+  tree -> cunit
 }
 

@@ -1,0 +1,16 @@
+digraph DcctTree {
+  tree[label="Tree", style="dotted"]
+  defTree[label="DefTree", style="dotted"]
+  expr[label="Expr", style="dotted"]
+
+  arrayDef[label="ArrayDef"]
+  forTree[label="ForEach"]
+
+  tree -> defTree
+  tree -> expr
+
+  defTree -> arrayDef
+
+  expr -> forTree
+}
+

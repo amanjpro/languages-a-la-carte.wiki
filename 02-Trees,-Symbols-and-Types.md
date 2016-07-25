@@ -1,13 +1,13 @@
 ### Abstract-Syntax Trees (AST)
 
-Every language has its own set of abstract-syntax trees (AST). In Sana,
-abstract syntax-trees are mostly immutable. The ASTs are solely designed to
+In Sana, every language has its own set of abstract-syntax trees (AST).
+Abstract syntax-trees are mostly immutable. The ASTs are solely designed to
 store information about the shape of a tree (program), but nothing beyond that.
 For example, there is no dedicated field for position or type. The motivation
 behind this decision is to make the trees as extensible as possible.
 
-The only mutable part of tree nodes, is the attributes field which should never
-be accessed directly, it is used to extend trees with new fields (i.e. it
+The only mutable part of tree nodes, is the `attributes` field which should
+never be directly accessed. It is used to extend trees with new fields (i.e. it
 implements the concept of open-classes). This is discussed in detail in a later
 section.
 
@@ -42,18 +42,20 @@ mean "define" and the dotted arrows mean "use". As per the above diagram,
 _Select_ can be used to either point to type names or term names.
 
 ```
-In Sana the name of AST trees that are supposed to be instantiated (like
-ValDef, ClassDef and Ident) end by Api (for example ValDefApi, ClassDefApi and
-IdentApi). But the trees that are not supposed to be instantiated directly
-(like Expr and Tree) do not end with Api.
+In Sana the name of AST trees that are concrete types and expected to be
+instantiated (like ValDef, ClassDef and Ident) end by Api (for example
+ValDefApi, ClassDefApi and IdentApi). But the trees that are not concrete and
+not expected to be instantiated directly (like Expr and Tree) do not end with
+Api.
 ```
 
 ### Symbols
 
 Name resolution is done with the help of symbols and symbol tables. Symbols
 like trees are meant to be extensible, but unlike trees they are mutable.
-Symbols store informations like lexical owners and types. The hierarchy of
-the symbols is shown below:
+Symbols like trees implement the concept of open-classes and have `attribute`
+field.  Symbols store informations like lexical owners and types. The hierarchy
+of the symbols is shown below:
 
 [[resources/diagrams/symbols.png|float]]
 

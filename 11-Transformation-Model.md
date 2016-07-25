@@ -7,8 +7,8 @@ the partial function containing it. Since we want the family method to be
 extensible and independent on any other components, phase components cannot
 implement them. Instead, the phase component delegates it to a method
 implemented in a phase family, called _family method_ again.  The family method
-of a phase family chains all the partial functions (i.e. phase components)
-using `orElse` method to compute the result. For this reason, every language
+of a phase family chains all the partial functions (i.e. phase components) and
+picks the right one to process the input. For this reason, every language
 module must have its own set of phase families.  Using macros implementing a
 new family is very easy, as shown later.
 
@@ -52,7 +52,7 @@ trait EnhancedForTyperComponent extends TyperComponent {
 
 In Sana there is a trait for typer components, the trait introduces an abstract
 method called `typed`, which becomes an alias for the `family` method in the
-typer family. We  have implemented type-checking to `EnhancedFor`.  Base on the
+typer family. We  have implemented type-checking to `EnhancedFor`.  Based on the
 function value defined in the body of phase component traits, `component` macro
 can generate both `apply` and `isDefinedAt` abstract methods found in Scala's
 `PartialFunction`.
@@ -78,17 +78,18 @@ of the above phase component trait. It basically expands to:
 
 ```scala
 trait EnhanedForPartialEvaluationComponent extends PartialEvaluationComponent {
-  // let's suppose that the partial environment takes a pair of Tree and Env,
-  // and returns a pair of Tree and Env
+  // let's suppose that the partial evaulation component takes a pair of Tree
+  // and Env, and returns a pair of Tree and Env
   def apply(in: (Tree, Env)): (Tree, Env) = {
     val (tree, eval) = in
     val fun = (efor: EnhancedForApi) => {
       // code elided
+      ...
     }
     fun(tree)
   }
 
-  def isDefinedAt(in: (Tree, Env)): Boolean = // code elided
+  def isDefinedAt(in: (Tree, Env)): Boolean = ... // code elided
 }
 ```
 
@@ -135,10 +136,21 @@ object TyperFamily extends TyperFamily
 
 The `family` method of component classes call the `family` method defined in
 the outer trait (i.e. the TyperFamily trait). On the other hand, the outer
-`family` method of the PhaseFamily combines all the components using
-`orElse` and calls the input on the resulting partial function. If there
-is no component that can handle the input `MatchError` exception is
-thrown.
+`family` method of the PhaseFamily combines all the components together and
+calls the input on the right partial function. If there is no component that
+can handle the input `MatchError` exception is thrown.
+
+To avoid throwing `MatchError`, one can implement the default action of a family
+and handle the erroneous case like:
+
+```scala
+trait TyperFamily extends TransformationFamily[Tree, Tree] {
+  override default: Tree => Tree = { case t => t }
+
+  ...
+  // rest of the class
+}
+```
 
 
 

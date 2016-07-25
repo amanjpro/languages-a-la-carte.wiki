@@ -2,11 +2,12 @@ digraph LangModules {
   tiny[label="tiny"]
   calcj[label="calcj"]
   primj[label="primj"]
-  dcct[label="dcct"]
   brokenj[label="brokenj"]
-  ooj[label="ooj"]
   arrayj[label="arrayj"]
+  ooj[label="ooj"]
+  dcct[label="dcct"]
   arrooj[label="arrooj"]
+  oberon0[label="oberon0"]
   robustj[label="robustj"]
   dynj[label="dynj"]
   ppj[label="ppj"]
@@ -15,12 +16,13 @@ digraph LangModules {
 
   calcj -> tiny
   primj -> calcj
-  dcct    -> primj
   brokenj -> primj
   arrayj -> brokenj
   ooj -> brokenj
+  dcct    -> ooj
   arrooj -> ooj
   arrooj -> arrayj
+  oberon0    -> arrooj
   robustj -> arrooj
   dynj -> robustj
   ppj -> dynj

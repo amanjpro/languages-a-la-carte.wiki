@@ -4,7 +4,7 @@ store.
 
 
 Let's say we want to add `isTyped` attribute (or field) to UseTrees. First we
-create `ast/AugmentedUseTree.scala` and write:
+create `ast/augmenters/AugmentedUseTree.scala` and write:
 
 ```scala
 trait AugmentedUseTree {
@@ -34,3 +34,4 @@ object Implicits {
 Whenever we want to use this newly added attribute, we need to import the
 contents of the `Implicits` object.
 
+Please note that adding attributes to Symbols follows the same convention.

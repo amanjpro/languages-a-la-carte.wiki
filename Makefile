@@ -16,9 +16,11 @@ diagrams: resources/dot/*.dot
 	dot -Tpng resources/dot/brokenj-trees.dot -o resources/diagrams/brokenj-trees.png
 	dot -Tpng resources/dot/arrayj-trees.dot -o resources/diagrams/arrayj-trees.png
 	dot -Tpng resources/dot/ooj-trees.dot -o resources/diagrams/ooj-trees.png
+	dot -Tpng resources/dot/dcct-trees.dot -o resources/diagrams/dcct-trees.png
 	dot -Tpng resources/dot/robustj-trees.dot -o resources/diagrams/robustj-trees.png
 	dot -Tpng resources/dot/ppj-trees.dot -o resources/diagrams/ppj-trees.png
 	dot -Tpng resources/dot/modulej-trees.dot -o resources/diagrams/modulej-trees.png
+	dot -Tpng resources/dot/oberon0-trees.dot -o resources/diagrams/oberon0-trees.png
 	dot -Tpng resources/dot/language-modules.dot -o resources/diagrams/language-modules.png
 
 clean:

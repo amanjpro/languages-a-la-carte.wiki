@@ -9,7 +9,7 @@ are defined in this language module are as follows.
 
 #### calcj
 
-This language module is builds on top of _tiny_. It introduces all primitive
+This language module is built on top of _tiny_. It introduces all primitive
 arithmetic and logic operations of Java. It also introduces primitive data
 types. The solid nodes in the following diagram is the trees that are defined
 in this language module.
@@ -28,7 +28,7 @@ statements and function application. This is the first language which
 introduces mutability and defines and uses names. Names are defined by both
 `MethodDef` and `ValDef` and used by `Ident` and `TypeUse`. AST types in this
 language module that can define a new symbol are: `MethodDef`, `ValDef`,
-`Block` are `For`. The reason `Block` and `For` define their own symbols is
+`Block` and `For`. The reason `Block` and `For` define their own symbols is
 because they define new lexical scopes. The solid nodes in the following
 diagram shows the added AST types by this language module.
 
@@ -40,9 +40,6 @@ _namer_ phase runs and binds the uses to definitions. Then the _typer_ phase
 runs performs type-checking. The last phase is _shape checking_ to validate the
 shape of the tree. For example, shape checking rules out a parameter that have
 _right-hand side_.
-
-#### dcct
-To be added
 
 #### brokenj
 
@@ -87,13 +84,24 @@ Compilation process in this module is more complicated than previous ones. It
 also starts by symbol-assigner phase, which follows by namer phase. Then a new
 phase is introduced called def-typer which assigns type to the top-level trees
 like classes, fields, constructors and methods. Then a simple constant-folding
-is performed, this phase important to type-check the guards of case statements.
-At this point, the typer phase is executed which rules out invalid programs.
-Then, shape-checker, label-checker and jump-checker phases are followed. Then,
-another check is performed to rule out forward referencing, called
-forward-ref-checker, which is followed by constructor-checker to validate the
-correctness of constructors. And finally, a flow-analyzer is run to check
-against the usage of uninitialized variables and unreachable statements.
+is performed, this phase is important to type-check the guards of case
+statements.  At this point, the typer phase is executed which rules out invalid
+programs.  Then, shape-checker, label-checker and jump-checker phases are
+followed. Then, another check is performed to rule out forward referencing,
+called forward-ref-checker, which is followed by constructor-checker to
+validate the correctness of constructors. And finally, a flow-analyzer is run
+to check against the usage of uninitialized variables and unreachable
+statements.
+
+#### dcct
+
+Short for Data-centric Cloud Types is a programming language that facilitates
+specifying different consistency policies for distributed programs. It
+introduces the solid nodes shown in the following diagram:
+
+[[resources/diagrams/dcct-trees.png|float]]
+
+This language module does not add any new compilation phases.
 
 
 #### arrooj
@@ -127,13 +135,29 @@ language module has all the compilation phases as _dynj_.
 
 #### modulej
 
-This language module builds on top of _ppj_ and adds import statements. The
-solid nodes in the following diagram shows the added AST types by this module.
+This language module builds on top of _ppj_ and adds import statements and
+compilation units with import statements. The solid nodes in the following
+diagram shows the added AST types by this module.
 
 [[resources/diagrams/modulej-trees.png|float]]
 
 This language module has all the compilation phases as _ppj_. This module
-implements all the features introduced by `Java 1.0`. The following diagram
-shows the relationship between the language modules in Sana.
+implements all the features introduced by `Java 1.0`.
+
+#### guod
+
+This language module does not add any new AST nodes, but adds compilation
+phases to emit Java bytecode. This module builds on _modulej_.
+
+#### oberon-0
+
+This module is built on top of _arrooj_, and implements oberon-0 language. The
+module adds the solid nodes in the following diagram:
+
+
+[[resources/diagrams/oberon0-trees.png|float]]
+
+The following diagram shows the relationship between the language modules in
+Sana.
 
 [[resources/diagrams/language-modules.png|float]]
